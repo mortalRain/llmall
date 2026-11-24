@@ -10,20 +10,6 @@
 ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-7.17-005571)
 ![License](https://img.shields.io/badge/License-MIT-green) ![verify](https://github.com/mortalRain/llmall/actions/workflows/verify.yml/badge.svg)
 
-**三条一眼能看懂的数字**（口径与原始数据见 [§6 实测数据](#6-实测数据)、`benchmark/README.md`、`docs/P-01`~`P-03`）
-
-| 维度 | 结果 |
-|---|---|
-| **资金安全** | 50 并发完成 **1,500 次完整闭环**（下单 / 支付单 / 支付各 1,500 次，错误率 0%）：余额减少 **38,400,000 分 = 25,600 × 1500.0**，一单一张支付单；并发双击只扣一次（口径见 `benchmark/README.md` §4「零截断闭环轮」） |
-| **读路径性能** | Feed 收件箱 100 并发 P99 **92 ms**（v1）/ **117 ms**（v2 推拉）、每请求 SQL 条数恒定（v1 **2.0**、v2 **4.0** 起，上界 6.0）、错误率 **0%**；ES 检索 P99 **47 ms** |
-| **工程化** | **八道闸门 + 三态退出码 + 39 行台账**；端到端冒烟 **34 项通过 / 0 失败**（3 项因环境缺账号跳过）；改一行配置也会被闸门精确点名 |
-
-**实跑证据**（2026-10-24，本机 Docker）：
-
-<img src="docs/images/auth-degrade-grafana.png" width="49%" alt="鉴权降级看板" /> <img src="docs/images/auth-degrade-alerts.png" width="49%" alt="告警 firing" />
-
-[八道闸门全绿](docs/images/gates-green.png) · [鉴权降级演练记录](docs/可观测性-演练记录-2026-10-24.md) · [完整验证日志](docs/verification/gates-2026-10-24.log)
-
 **目录**：[系统全景](#1-系统全景) · [核心链路](#2-核心链路) · [部署形态](#3-部署形态) ·
 [快速开始](#4-快速开始) · [工程治理](#5-工程治理八道闸门) · [实测数据](#6-实测数据) ·
 [选型取舍](#7-技术选型与取舍) · [目录结构](#8-目录结构) · [文档导航](#9-文档导航) ·
