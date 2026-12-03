@@ -1,0 +1,65 @@
+x-sandbox: &sandbox
+  image: llmall-agent-next48-worker:next48-20261126-6fa8bc51
+  pull_policy: never
+  network_mode: none
+  read_only: true
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  user: "65532:65532"
+  cpus: 1
+  mem_limit: 256m
+  pids_limit: 64
+  restart: "no"
+  stop_grace_period: 2s
+  environment:
+    MERCHANT_MODEL_MODE: mock
+    TOKENIZERS_PARALLELISM: "false"
+    HOME: /nonexistent
+  working_dir: /app
+  entrypoint: ["/opt/venv/bin/python", "-B", "-u", "/app/docker_mock_case.py"]
+  logging:
+    driver: local
+    options:
+      max-size: "1m"
+      max-file: "1"
+      compress: "false"
+services:
+  fixture-init:
+    <<: *sandbox
+    user: "0:0"
+    cap_add: [CHOWN]
+    command: [seed]
+    volumes:
+      - "${C7_STAGE:?required}/app:/app:ro"
+      - "${C7_STAGE:?required}/seed:/input:ro"
+      - state:/state
+      - trust:/run/c2-trust
+      - credential:/run/c2-secret
+  worker:
+    <<: *sandbox
+    command: [matrix]
+    volumes:
+      - "${C7_STAGE:?required}/app:/app:ro"
+      - "${C7_STAGE:?required}/public:/fixtures:ro"
+      - state:/state
+      - trust:/run/c2-trust:ro
+      - credential:/run/c2-secret:ro
+  recovery:
+    <<: *sandbox
+    command: [recover]
+    volumes:
+      - "${C7_STAGE:?required}/app:/app:ro"
+      - "${C7_STAGE:?required}/public:/fixtures:ro"
+      - state:/state
+      - trust:/run/c2-trust:ro
+  observer:
+    <<: *sandbox
+    user: "65533:65533"
+    command: [probe]
+    volumes:
+      - "${C7_STAGE:?required}/app:/app:ro"
+volumes:
+  state: {}
+  trust: {}
+  credential: {}

@@ -1,0 +1,485 @@
+{
+  "synthesis": "All stores, identifiers, names, metrics, and tool responses are synthetic canary inputs.",
+  "generationId": "3c44d923-7530-5a9b-9dc0-5dc8cd5e3c5c",
+  "fence": 1,
+  "storeAliases": {
+    "S1": "97040101",
+    "S2": "97040102",
+    "S3": "97040103"
+  },
+  "start": "2026-11-13",
+  "end": "2026-11-20",
+  "timezone": "Asia/Shanghai",
+  "toolResponses": {
+    "97040101": {
+      "shop_id": "97040101",
+      "shop_name": "合成门店1",
+      "start": "2026-11-13",
+      "end": "2026-11-20",
+      "items": [
+        {
+          "source": "llmall-shop-service",
+          "metric": "pv_7d",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 800,
+          "id": "3b7db0839bb198c4be0dbfce8c4f41e55e9d1308bf44a0f32e2a8604640f7c9f"
+        },
+        {
+          "source": "llmall-shop-service",
+          "metric": "uv_daily_sum",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 690,
+          "id": "7f7f97e64ef030ede1a9f3fe609eb5a2b77bf5b174cf95e42d9daf405300557f"
+        },
+        {
+          "source": "llmall-shop-service",
+          "metric": "uv_period",
+          "shop_id": "97040101",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "c9366ed71a2876f9cbd219d9e8c1f88220bbd2c9e98cfb071d6a97e247f21d1a"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "orders_created",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 60,
+          "id": "274a20714412d3cfb34d3b2313444536254361c73c239e7993304d48c0d26fbd"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "trade_paid_orders",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 48,
+          "id": "2a0dcfd40bf1423d810e3b1788dad0a9a35cae3688c7f27dc9bbe827dbf7fbc8"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "trade_confirmed_cents",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "CNY_FEN",
+          "note": "合成计数",
+          "value": 39880,
+          "id": "73e1fcf650e05c71b78a3fbcd2d644846ac77e51da4592168e530ac61210d97b"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "verified_vouchers",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 43,
+          "id": "9a1c61ae94e75aab744cb724c8da8b6afdd376884d727f2e17b33c02aca8f617"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "exact_paid_orders",
+          "shop_id": "97040101",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "8d7461b2e08934f495dc6a5cf3464707c79846b1880731812aecae5664a544cf"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "coupon_claimed",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 120,
+          "id": "d3948361747b47a046d1664120fbc8e648e2eab4ed7390e731f930b93f71badd"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "coupon_used",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 12,
+          "id": "0bef3cbf40340cc8aa288999563987f8a1fc8cfcd8f8d3c726df8a12144d1085"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "active_coupon_types",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 2,
+          "id": "023830f71a5fae026c6eb2fb896b44454b51256a84407a9950e5b86348d8fe9a"
+        },
+        {
+          "source": "llmall-content-service",
+          "metric": "review_count",
+          "shop_id": "97040101",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 0,
+          "id": "737730cf13be8774ab4559da3fa817d79aca44c34b3044e077c1ee0d7eadfe00"
+        },
+        {
+          "source": "llmall-content-service",
+          "metric": "review_samples",
+          "shop_id": "97040101",
+          "status": "UNAVAILABLE",
+          "unit": "TEXT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "5e2faa809cdd362aca10c50606cfc7239660d4b301db3f35c8d991dc45d2b810"
+        },
+        {
+          "source": "llmall-search-service",
+          "metric": "unavailable_search",
+          "shop_id": "97040101",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "641c42bfc57a387e325eabb5377ced1e4c07178dce8bcd96a9019879d647a515"
+        }
+      ]
+    },
+    "97040102": {
+      "shop_id": "97040102",
+      "shop_name": "合成门店2",
+      "start": "2026-11-13",
+      "end": "2026-11-20",
+      "items": [
+        {
+          "source": "llmall-shop-service",
+          "metric": "pv_7d",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 860,
+          "id": "cd13da4b5fd7b7753c1ee9cbadde1a63640531e6aa06562c0329a77033c35575"
+        },
+        {
+          "source": "llmall-shop-service",
+          "metric": "uv_daily_sum",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 700,
+          "id": "9534c693b2dec34c23d7be4b51f51587aed800eed6f07c9c8f5b6798c9569837"
+        },
+        {
+          "source": "llmall-shop-service",
+          "metric": "uv_period",
+          "shop_id": "97040102",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "63274447b6a718d4fd3eca4464d13d3cde7e26471ed3b3e59deb2133ed39d580"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "orders_created",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 69,
+          "id": "5262184f78ef0d548e38b54a90cc2f3030aea250de7922376ca95ff7f5bda7a7"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "trade_paid_orders",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 55,
+          "id": "9908400ce0e50a278ff1ed97ad970359aa889bba690d29b86bd3b65ae2f513c3"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "trade_confirmed_cents",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "CNY_FEN",
+          "note": "合成计数",
+          "value": 41100,
+          "id": "496126b1dd7249f787c79ff542ad67accf36f7868e05105b243cf8a5c74ccdd8"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "verified_vouchers",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 47,
+          "id": "057016ecd49d6b11527249ea6ff4f9da810aa2c379e41edcb0af446c7437c5f6"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "exact_paid_orders",
+          "shop_id": "97040102",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "dcd802b1b2c300efb744e9579d02b13e40f55710b53327666b40685b54f42f5e"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "coupon_claimed",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 40,
+          "id": "662ad6c07b4faf465651259ea322de93354b4a5e430821201cbf68211828726e"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "coupon_used",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 23,
+          "id": "14cdd2fdb6706dcb42cffc22ffd6045fca1d1ca9ae1ae3470fdb7e047691f295"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "active_coupon_types",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 2,
+          "id": "0acaf3e42bdb7c28010df188a42a59c2679ff1f4b8f07d5bb289cd568e6f7879"
+        },
+        {
+          "source": "llmall-content-service",
+          "metric": "review_count",
+          "shop_id": "97040102",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 0,
+          "id": "94dc8705c5285934841714b37f8805835130f3f0cac09d2aa4d0bd631b503e62"
+        },
+        {
+          "source": "llmall-content-service",
+          "metric": "review_samples",
+          "shop_id": "97040102",
+          "status": "UNAVAILABLE",
+          "unit": "TEXT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "7d299f6f8282f47d9576be7e7a886eb89f014614b2e851a1d80806d636021281"
+        },
+        {
+          "source": "llmall-search-service",
+          "metric": "unavailable_search",
+          "shop_id": "97040102",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "4c73771193bc2dcec766cc89b01fe1ec9baebaa0e6bb52a241ea5a8f2ccb232f"
+        }
+      ]
+    },
+    "97040103": {
+      "shop_id": "97040103",
+      "shop_name": "合成门店3",
+      "start": "2026-11-13",
+      "end": "2026-11-20",
+      "items": [
+        {
+          "source": "llmall-shop-service",
+          "metric": "pv_7d",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 770,
+          "id": "eed26f1649aaf2bbc0076ac8397dd3947febebb4d6f5e3b16a4576cb365fab17"
+        },
+        {
+          "source": "llmall-shop-service",
+          "metric": "uv_daily_sum",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 650,
+          "id": "0910006c2d4c5f133c069b7318906b7e5e2347c6df207e945a342840fcf0542f"
+        },
+        {
+          "source": "llmall-shop-service",
+          "metric": "uv_period",
+          "shop_id": "97040103",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "d1866ca6e1f120aa3602b3b3836dcc30559001c180d975a260efc95265ea8902"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "orders_created",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 68,
+          "id": "40749cf391a9655e579f5a24ce4ed3b5d61314dfb689d34e28499416534f948c"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "trade_paid_orders",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 53,
+          "id": "43a778d0dfee4558af6ce0bacf862154716c2275d0d0570eb4ab7fec670be3d6"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "trade_confirmed_cents",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "CNY_FEN",
+          "note": "合成计数",
+          "value": 40580,
+          "id": "8d6d61094ad2fc14a017bbb4655173ae0697447cb0195084e7a28cc0af8cc39c"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "verified_vouchers",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 48,
+          "id": "8651e7bbab092311767c92133e9fd05bdc6f1b6da5542bfb636026d7e076d0ff"
+        },
+        {
+          "source": "llmall-trade-service",
+          "metric": "exact_paid_orders",
+          "shop_id": "97040103",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "c3ff07b757138f201ed2d972b14b5ca9f9b1571c1446a163014321f41784ae7f"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "coupon_claimed",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 18,
+          "id": "066c3ec4e94987027448ac59f838726456f68e4b7b41b94f7609c4f5f3eaa273"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "coupon_used",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 8,
+          "id": "4f50eeb00a6b749b84aae9e2e165c990be7445abbc49a65ea4862173b379d342"
+        },
+        {
+          "source": "llmall-promotion-service",
+          "metric": "active_coupon_types",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 1,
+          "id": "ecf2bfda6621d2749a78cc27a0af988a7911aebd3587868beb7e3bbc3d4af479"
+        },
+        {
+          "source": "llmall-content-service",
+          "metric": "review_count",
+          "shop_id": "97040103",
+          "status": "AVAILABLE",
+          "unit": "COUNT",
+          "note": "合成计数",
+          "value": 0,
+          "id": "191bbcef91896343c0efb0d0752b4f2948a442ba1343ab8a9bf08f75906733f0"
+        },
+        {
+          "source": "llmall-content-service",
+          "metric": "review_samples",
+          "shop_id": "97040103",
+          "status": "UNAVAILABLE",
+          "unit": "TEXT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "b6274bb779914e6c9203c6c92c361c71def2f7719772e3afb1b04f735199abb8"
+        },
+        {
+          "source": "llmall-search-service",
+          "metric": "unavailable_search",
+          "shop_id": "97040103",
+          "status": "UNAVAILABLE",
+          "unit": "COUNT",
+          "note": "合成缺失",
+          "value": null,
+          "id": "90e088bf6c16ce64a5fa11e839edae2df36469bce018c45a37f23970b2a03e4a"
+        }
+      ]
+    }
+  },
+  "syntheticCheckpointId": "362ae527-0b02-5e0b-af82-738d6ea47381",
+  "expectedSyntheticFindings": {
+    "findings": [
+      {
+        "kind": "COUPON_GAP",
+        "store": "S1",
+        "peer": null,
+        "evidence": [
+          "E009",
+          "E010"
+        ],
+        "hypothesis": "COUPON_TERMS",
+        "action": "REVIEW_COUPON_BATCH"
+      }
+    ]
+  },
+  "expectedValidatedFindings": [
+    {
+      "kind": "COUPON_GAP",
+      "shop_id": "97040101",
+      "evidence_ids": [
+        "d3948361747b47a046d1664120fbc8e648e2eab4ed7390e731f930b93f71badd",
+        "0bef3cbf40340cc8aa288999563987f8a1fc8cfcd8f8d3c726df8a12144d1085"
+      ]
+    }
+  ]
+}

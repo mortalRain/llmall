@@ -1,6 +1,7 @@
 package com.llmall.promotion.service.impl;
 
 import cn.hutool.json.JSONUtil;
+import cn.hutool.json.JSONObject;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.llmall.common.exception.BadRequestException;
@@ -29,6 +30,8 @@ public class VoucherPurchaseStore {
     private final UserVoucherMapper issued;
     @Value("${llmall.promotion.default-valid-days:30}")
     private int defaultValidDays = 30;
+    @Value("${llmall.promotion.next56-isolated-campaign-enabled:false}")
+    private boolean isolatedCampaignClaims;
 
     @Getter @RequiredArgsConstructor
     public static class Claim {
@@ -60,9 +63,11 @@ public class VoucherPurchaseStore {
                 .eq(UserVoucher::getVoucherId, voucherId)) > 0) throw new ConflictException("您已领取过该券");
         if (purchases.findActive(userId, voucherId) != null) throw new ConflictException("已有购买请求处理中，请查询原请求");
         LocalDateTime now = LocalDateTime.now().withNano(0);
+        LocalDateTime expiresAt = campaignExpiry(voucher, now);
+        if (expiresAt == null) expiresAt = expireTime(voucher, now);
         VoucherPurchase p = new VoucherPurchase().setId(IdWorker.getId()).setUserId(userId).setVoucherId(voucherId)
                 .setRequestId(requestId == null ? UUID.randomUUID().toString() : requestId).setAmount((int) price)
-                .setShopId(voucher.getShopId()).setExpireTime(expireTime(voucher, now)).setState(VoucherPurchase.ACTIVE)
+                .setShopId(voucher.getShopId()).setExpireTime(expiresAt).setState(VoucherPurchase.ACTIVE)
                 .setCreateTime(now).setNextCheckTime(now.plusMinutes(2));
         if (purchases.insert(p) != 1) throw new BizIllegalException("无法登记购买请求");
         return new Claim(p, true);
@@ -125,6 +130,37 @@ public class VoucherPurchaseStore {
     private static void validateRequestId(String requestId) {
         if (requestId == null || !REQUEST_ID.matcher(requestId).matches()) throw new BadRequestException("requestId须为16至64位字母、数字、下划线或横线");
     }
+    private LocalDateTime campaignExpiry(Voucher voucher, LocalDateTime now) {
+        String rules = voucher.getRules();
+        if (rules == null || !rules.contains("\"next56Campaign\"")) return null;
+        LocalDateTime start;
+        LocalDateTime end;
+        int quantity;
+        try {
+            JSONObject configuration = JSONUtil.parseObj(rules);
+            if (!configuration.containsKey("next56Campaign")) return null;
+            if (!isolatedCampaignClaims) throw new IllegalArgumentException();
+            Object marker = configuration.get("next56Campaign");
+            if (!(marker instanceof JSONObject)) throw new IllegalArgumentException();
+            JSONObject campaign = (JSONObject) marker;
+            if (campaign.size() != 3 || !(campaign.get("quantity") instanceof Integer)) {
+                throw new IllegalArgumentException();
+            }
+            start = LocalDateTime.parse(campaign.getStr("startsAt"));
+            end = LocalDateTime.parse(campaign.getStr("endsAt"));
+            quantity = (Integer) campaign.get("quantity");
+            if (quantity < 1 || quantity > 100 || !end.isAfter(start)) throw new IllegalArgumentException();
+        } catch (RuntimeException invalid) {
+            throw new BizIllegalException("模拟活动券规则无效");
+        }
+        if (now.isBefore(start) || !now.isBefore(end)) throw new BizIllegalException("模拟活动券当前不可领取");
+        // The voucher row lock serializes reservations. CANCELING still reserves a slot until compensated.
+        if (purchases.reservedCampaignVouchers(voucher.getId()) >= quantity) {
+            throw new ConflictException("模拟活动券已领完");
+        }
+        return end;
+    }
+
     private LocalDateTime expireTime(Voucher voucher, LocalDateTime now) {
         int days = defaultValidDays;
         if (voucher.getRules() != null && !voucher.getRules().trim().isEmpty()) {

@@ -11,6 +11,7 @@ import org.h2.jdbcx.JdbcDataSource;
 import org.junit.jupiter.api.*;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.context.annotation.*;
+import org.springframework.core.env.MapPropertySource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -52,7 +53,11 @@ abstract class VoucherPurchaseFixture {
         }
     }
     @BeforeEach void setupPurchase() {
-        context = new AnnotationConfigApplicationContext(Config.class);
+        context = new AnnotationConfigApplicationContext();
+        context.getEnvironment().getPropertySources().addFirst(new MapPropertySource(
+                "next56Fixture", Map.of("llmall.promotion.next56-isolated-campaign-enabled", "true")));
+        context.register(Config.class);
+        context.refresh();
         db = new JdbcTemplate(context.getBean(DataSource.class)); store = context.getBean(VoucherPurchaseStore.class);
         mapper = context.getBean(SqlSessionTemplate.class).getMapper(VoucherPurchaseMapper.class);
         db.execute("CREATE TABLE voucher(id BIGINT PRIMARY KEY,shop_id BIGINT,title VARCHAR(64),sub_title VARCHAR(64),rules VARCHAR(255),pay_value BIGINT,actual_value BIGINT,type INT,status INT,create_time TIMESTAMP,update_time TIMESTAMP)");

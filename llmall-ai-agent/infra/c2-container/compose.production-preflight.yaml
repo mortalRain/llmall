@@ -1,0 +1,26 @@
+# Analysis-only R2 boundary. R2 mounts reviewed code alone.
+x-closed: &closed
+  image: llmall-agent-next48-worker:next48-20261126-6fa8bc51
+  pull_policy: never
+  network_mode: none
+  read_only: true
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  user: "65532:65532"
+  mem_limit: 256m
+  cpus: 1
+  pids_limit: 64
+  restart: "no"
+  entrypoint: ["/opt/venv/bin/python", "-E", "-s", "-B", "-u", "/app/production_preflight.py"]
+  volumes:
+    - "${R2_STAGE:?required}/app:/app:ro"
+  environment:
+    HOME: /nonexistent
+services:
+  production-preflight:
+    <<: *closed
+    command: ["C2_PRODUCTION_BLOCKED", "worker"]
+  recovery-isolation-check:
+    <<: *closed
+    command: ["C2_PRODUCTION_BLOCKED", "recovery-probe"]

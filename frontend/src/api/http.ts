@@ -108,7 +108,7 @@ async function performRefresh(): Promise<string> {
   }
   const { data } = await axios.post<RefreshResult>(
     `${API_BASE_URL}/users/token/refresh`,
-    null,
+    {},
     { headers, timeout: 15000 },
   )
   if (!data || typeof data.accessToken !== 'string' || !data.accessToken) {
@@ -148,6 +148,9 @@ http.interceptors.response.use(
     if (error.response?.status !== 401 || !config) {
       return Promise.reject(error)
     }
+    if (config.expectedUserId && getStoredUser()?.userId !== config.expectedUserId) {
+      return Promise.reject(error)
+    }
     if (config.skipAuthRefresh) {
       return Promise.reject(error)
     }
@@ -165,7 +168,7 @@ http.interceptors.response.use(
       // 重放原请求；既可能是 GET，也可能是 POST（body 仍在 config.data 中）
       return await http.request<unknown, AxiosResponse<unknown>>(config)
     } catch {
-      handleSessionExpired()
+      if (!config.expectedUserId || getStoredUser()?.userId === config.expectedUserId) handleSessionExpired()
       return Promise.reject(error)
     }
   },

@@ -1,0 +1,12 @@
+**
+!infra/
+!infra/worker-container/
+!infra/worker-container/Dockerfile
+!infra/worker-container/requirements-linux-amd64.lock
+!merchant_slice/
+!merchant_slice/__init__.py
+!merchant_slice/container_worker.py
+!merchant_slice/worker.py
+!merchant_slice/reasoning.py
+!merchant_slice/question_scope.py
+!merchant_slice/model_provider.py

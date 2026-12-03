@@ -17,6 +17,10 @@ public interface VoucherPurchaseMapper extends BaseMapper<VoucherPurchase> {
             + "AND state IN ('ACTIVE','CANCELING') LIMIT 1")
     VoucherPurchase findActive(@Param("userId") Long userId, @Param("voucherId") Long voucherId);
 
+    @Select("SELECT COUNT(*) FROM voucher_purchase WHERE voucher_id=#{voucherId} "
+            + "AND state IN ('ACTIVE','CANCELING','ISSUED')")
+    long reservedCampaignVouchers(@Param("voucherId") Long voucherId);
+
     @Select("SELECT * FROM voucher_purchase WHERE next_check_time<=#{now} AND "
             + "(state='CANCELING' OR (state='ACTIVE' AND create_time<=#{deadline})) "
             + "ORDER BY next_check_time,id LIMIT 100")

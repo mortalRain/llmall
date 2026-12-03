@@ -1,0 +1,312 @@
+{
+  "contractVersion": "merchant-action-catalog.v1",
+  "scope": "MANUAL_REVIEW_ONLY",
+  "actions": [
+    {
+      "code": "PAYMENT_FUNNEL_INVESTIGATION",
+      "title": "排查支付漏斗",
+      "businessProblem": "支付转化下降已由 OWNER 确认。",
+      "signalCodes": [
+        "PAYMENT_CONVERSION_DECLINE"
+      ],
+      "allowedDecisionStates": [
+        "OWNER_CONFIRMED"
+      ],
+      "metricIds": [
+        "createdOrderCount",
+        "paidOrderCount"
+      ],
+      "requiredEvidence": [
+        "两窗订单事件定义和去重规则",
+        "支付发起、成功及失败原因",
+        "支付渠道分组和迟到回执"
+      ],
+      "actionSteps": [
+        "复算每窗创建订单和成功支付。",
+        "补齐支付发起并按渠道核对失败原因。",
+        "验证同一订单队列和时区后定位漏斗变化。"
+      ],
+      "expectedObservation": "登记已确认的漏斗差异和待解释的环节。",
+      "exclusionRules": [
+        "信号或已发布报告绑定不一致时拒绝。",
+        "最新复核和样本状态须符合此类型。"
+      ],
+      "riskReasons": [
+        "渠道分布变化可能影响比较。"
+      ],
+      "stopConditions": [
+        "口径不一致时暂停趋势判断。",
+        "任一窗口覆盖不足时先补数。"
+      ]
+    },
+    {
+      "code": "COHORT_EVIDENCE_COLLECTION",
+      "title": "补齐历史老客证据",
+      "businessProblem": "历史老客变化需按固定队列复核。",
+      "signalCodes": [
+        "OLD_CUSTOMER_REPEAT_DECLINE"
+      ],
+      "allowedDecisionStates": [
+        "EVIDENCE_PENDING",
+        "OWNER_CONFIRMED"
+      ],
+      "metricIds": [
+        "repeatPurchaseRate"
+      ],
+      "requiredEvidence": [
+        "固定历史老客队列",
+        "稳定的身份映射",
+        "历史成功购买记录",
+        "两窗活跃人数及同窗重复支付",
+        "流失观察窗口"
+      ],
+      "actionSteps": [
+        "锁定上期开始前已有成功支付的老客队列。",
+        "核查身份合并与缺失记录。",
+        "按窗记录活跃老客和至少两次成功支付的老客。",
+        "把全体买家的同窗复购率单列。"
+      ],
+      "expectedObservation": "形成可复算的队列人数、活跃人数和复购人数。",
+      "exclusionRules": [
+        "信号或已发布报告绑定不一致时拒绝。",
+        "最新复核和样本状态须符合此类型。"
+      ],
+      "riskReasons": [
+        "全体买家同窗复购率与历史老客留存率口径不同。"
+      ],
+      "stopConditions": [
+        "身份无法稳定对应或数据仍缺失时维持待补证。"
+      ]
+    },
+    {
+      "code": "DISCOUNT_EXPOSURE_AUDIT",
+      "title": "核查优惠暴露成本",
+      "businessProblem": "优惠暴露上升已由 OWNER 确认。",
+      "signalCodes": [
+        "EXCESSIVE_DISCOUNT_COST"
+      ],
+      "allowedDecisionStates": [
+        "OWNER_CONFIRMED"
+      ],
+      "metricIds": [
+        "discountExposureCents",
+        "succeededPaymentCents",
+        "refundAmountCents",
+        "netReceiptsCents"
+      ],
+      "requiredEvidence": [
+        "两窗应付商品总额和成功支付",
+        "券核销、优惠暴露及退款明细"
+      ],
+      "actionSteps": [
+        "用同一成功支付队列重算优惠暴露占比。",
+        "对账退款、优惠暴露和净收款。",
+        "记录待核查的券和渠道分组。"
+      ],
+      "expectedObservation": "列出成本变化及可能的统计遗漏。",
+      "exclusionRules": [
+        "信号或已发布报告绑定不一致时拒绝。",
+        "最新复核和样本状态须符合此类型。"
+      ],
+      "riskReasons": [
+        "在验证净收款口径前扩大优惠可能增加暴露。"
+      ],
+      "stopConditions": [
+        "退款和优惠明细口径不一致时停止结论。",
+        "保留现有优惠范围直到核查完成。"
+      ]
+    },
+    {
+      "code": "REVENUE_RECONCILIATION",
+      "title": "核查流量与净收款背离",
+      "businessProblem": "客流上升而净收款下降已由 OWNER 确认。",
+      "signalCodes": [
+        "TRAFFIC_UP_NET_RECEIPTS_DOWN"
+      ],
+      "allowedDecisionStates": [
+        "OWNER_CONFIRMED"
+      ],
+      "metricIds": [
+        "pv",
+        "paidOrderCount",
+        "refundAmountCents",
+        "discountExposureCents",
+        "netReceiptsCents",
+        "averagePaidOrderValue"
+      ],
+      "requiredEvidence": [
+        "两窗 PV 和成功支付日志",
+        "退款与优惠明细",
+        "已支付订单分组及客单价"
+      ],
+      "actionSteps": [
+        "对比两个窗口 PV。",
+        "对比成功支付订单数。",
+        "对比退款。",
+        "对比优惠暴露。",
+        "对比净收款。",
+        "核查客单价。",
+        "登记已核实的经营事实。",
+        "将无法证明的原因留在待核查项。"
+      ],
+      "expectedObservation": "形成可复算的两窗差异、可确认事实和待核查原因。",
+      "exclusionRules": [
+        "信号或已发布报告绑定不一致时拒绝。",
+        "最新复核和样本状态须符合此类型。"
+      ],
+      "riskReasons": [
+        "流量、净收款和订单结构的同期变化无法证明因果。",
+        "交易应收与净收款口径不同。"
+      ],
+      "stopConditions": [
+        "缺少任一窗口核心数据时转入补证。",
+        "费用和退款对账不一致时暂停原因判断。"
+      ]
+    },
+    {
+      "code": "DATA_COLLECTION",
+      "title": "补齐双窗经营数据",
+      "businessProblem": "有效样本或必要证据不足。",
+      "signalCodes": [
+        "PAYMENT_CONVERSION_DECLINE",
+        "OLD_CUSTOMER_REPEAT_DECLINE",
+        "EXCESSIVE_DISCOUNT_COST",
+        "TRAFFIC_UP_NET_RECEIPTS_DOWN",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "allowedDecisionStates": [
+        "REVIEW_PENDING",
+        "OWNER_CONFIRMED",
+        "DISPUTED",
+        "EVIDENCE_PENDING",
+        "DEFERRED"
+      ],
+      "metricIds": [
+        "paidOrderCount"
+      ],
+      "requiredEvidence": [
+        "支付网关成功回执与订单匹配",
+        "门店日覆盖清单",
+        "退款和优惠来源及完整性标记"
+      ],
+      "actionSteps": [
+        "核对两窗成功支付并按订单去重。",
+        "补齐缺失日期、来源及跨库关联。",
+        "核查退款和优惠材料，再提交新窗口或补数后的复核。"
+      ],
+      "expectedObservation": "取得真实有效支付样本并重新判断两窗覆盖。",
+      "exclusionRules": [
+        "信号或已发布报告绑定不一致时拒绝。",
+        "最新复核和样本状态须符合此类型。"
+      ],
+      "riskReasons": [
+        "缺失与零值的含义不同。"
+      ],
+      "stopConditions": [
+        "任一窗口未达到 30 笔有效支付仍保持补证状态。",
+        "覆盖不完整时暂停下结论。"
+      ]
+    },
+    {
+      "code": "NO_ACTION",
+      "title": "无需额外行动",
+      "businessProblem": "现有数据没有支持额外行动的充分依据。",
+      "signalCodes": [
+        "STABLE_OPERATIONS"
+      ],
+      "allowedDecisionStates": [
+        "REVIEW_PENDING",
+        "OWNER_CONFIRMED",
+        "DISPUTED",
+        "EVIDENCE_PENDING",
+        "DEFERRED"
+      ],
+      "metricIds": [],
+      "requiredEvidence": [],
+      "actionSteps": [],
+      "expectedObservation": "按原周期观察。",
+      "exclusionRules": [
+        "信号或已发布报告绑定不一致时拒绝。",
+        "最新复核和样本状态须符合此类型。"
+      ],
+      "riskReasons": [],
+      "stopConditions": [
+        "出现可信的新变化后由新报告重新判断。"
+      ]
+    },
+    {
+      "code": "DISPUTE_RECONCILIATION",
+      "title": "核对争议与统计口径",
+      "businessProblem": "最新复核对经营信号提出异议。",
+      "signalCodes": [
+        "PAYMENT_CONVERSION_DECLINE",
+        "OLD_CUSTOMER_REPEAT_DECLINE",
+        "EXCESSIVE_DISCOUNT_COST",
+        "TRAFFIC_UP_NET_RECEIPTS_DOWN"
+      ],
+      "allowedDecisionStates": [
+        "DISPUTED"
+      ],
+      "metricIds": [],
+      "requiredEvidence": [
+        "报告双窗输入与门店归属",
+        "商家异议及原始数据",
+        "支付类异议补查创建、发起、成功、失败原因及渠道"
+      ],
+      "actionSteps": [
+        "记录争议点和对照窗口。",
+        "与原来源同口径核验。",
+        "支付场景逐项核对创建、发起、成功、失败及支付渠道。",
+        "将确证事实和未排除的统计偏差分开记录。"
+      ],
+      "expectedObservation": "确认指标变化是否真实，列出尚未决的口径问题。",
+      "exclusionRules": [
+        "信号或已发布报告绑定不一致时拒绝。",
+        "最新复核和样本状态须符合此类型。"
+      ],
+      "riskReasons": [
+        "异议未消解前结论仍需核对。"
+      ],
+      "stopConditions": [
+        "异议未经新复核确认时只保留核查。",
+        "发现来源不一致时补证。"
+      ]
+    },
+    {
+      "code": "DEFERRED_ACTION",
+      "title": "保留暂缓及重开条件",
+      "businessProblem": "最新商家复核要求暂缓处理。",
+      "signalCodes": [
+        "PAYMENT_CONVERSION_DECLINE",
+        "OLD_CUSTOMER_REPEAT_DECLINE",
+        "EXCESSIVE_DISCOUNT_COST",
+        "TRAFFIC_UP_NET_RECEIPTS_DOWN"
+      ],
+      "allowedDecisionStates": [
+        "DEFERRED"
+      ],
+      "metricIds": [],
+      "requiredEvidence": [
+        "原信号证据",
+        "若涉及优惠，核对退款和净收款账目"
+      ],
+      "actionSteps": [
+        "保存原证据供后续复核。",
+        "记录缺失项和下一次复核条件。",
+        "如为优惠成本，核对优惠暴露、退款及净收款变化。"
+      ],
+      "expectedObservation": "保留现有待处理状态，形成明确重开条件。",
+      "exclusionRules": [
+        "信号或已发布报告绑定不一致时拒绝。",
+        "最新复核和样本状态须符合此类型。"
+      ],
+      "riskReasons": [
+        "旧观察可能随数据窗口变化失去时效。"
+      ],
+      "stopConditions": [
+        "OWNER 对新证据完成复核后才重新评估。",
+        "出现高风险时优先人工核对。"
+      ]
+    }
+  ]
+}

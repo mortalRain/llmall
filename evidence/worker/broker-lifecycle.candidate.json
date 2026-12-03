@@ -1,0 +1,33 @@
+{
+  "status": "REVIEW_ONLY_NOT_REGISTERED",
+  "mechanism": "Windows Task Scheduler",
+  "principal": "DEDICATED_STANDARD_ACCOUNT",
+  "runLevel": "LeastPrivilege",
+  "trigger": {
+    "type": "Boot",
+    "delaySeconds": 20
+  },
+  "multipleInstancesPolicy": "IgnoreNew",
+  "restartOnFailure": {
+    "maxAttempts": 3,
+    "minimumIntervalSeconds": 60
+  },
+  "executionTimeLimit": "PT0S",
+  "entry": "C:\\Program Files\\llmall-broker\\Launch-Broker.ps1",
+  "supervisorEnableRequires": "AUTHENTICATED_CHECKPOINT_READINESS_AND_OPERATOR_ADMISSION",
+  "readiness": {
+    "startupDeadlineSeconds": 90,
+    "recoveryPollMaxAttempts": 12,
+    "requireBrokerReadOfSyntheticSentinel": true
+  },
+  "shutdown": [
+    "pause dispatch",
+    "quiesce Workers",
+    "stop Supervisor",
+    "drain Recovery",
+    "stop Recovery",
+    "stop Broker/Job",
+    "stop PostgreSQL"
+  ],
+  "afterRetryExhaustion": "KEEP_DISPATCH_PAUSED"
+}

@@ -19,6 +19,7 @@
     </properties>
 
     <dependencies>
+        <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId></dependency>
         <!--common / api-->
         <dependency>
             <groupId>com.tongcheng</groupId>
@@ -101,4 +102,11 @@
             </plugin>
         </plugins>
     </build>
+    <profiles><profile><id>merchant-slice-integration</id><dependencies>
+      <dependency><groupId>com.tongcheng</groupId><artifactId>llmall-user-service</artifactId><version>1.0.0</version><scope>test</scope></dependency>
+      <dependency><groupId>com.tongcheng</groupId><artifactId>llmall-gateway</artifactId><version>1.0.0</version><scope>test</scope></dependency>
+      <dependency><groupId>com.tongcheng</groupId><artifactId>llmall-trade-service</artifactId><version>1.0.0</version><scope>test</scope></dependency>
+      <dependency><groupId>com.tongcheng</groupId><artifactId>llmall-promotion-service</artifactId><version>1.0.0</version><scope>test</scope></dependency>
+      <dependency><groupId>com.tongcheng</groupId><artifactId>llmall-content-service</artifactId><version>1.0.0</version><scope>test</scope></dependency>
+    </dependencies><build><plugins><plugin><groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.6.1</version><executions><execution><id>merchant-integration-fixture</id><phase>generate-test-sources</phase><goals><goal>add-test-source</goal></goals><configuration><sources><source>src/merchant-integration/java</source></sources></configuration></execution></executions></plugin></plugins></build></profile></profiles>
 </project>

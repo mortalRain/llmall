@@ -95,6 +95,18 @@ const router = createRouter({
           meta: { title: '员工管理' },
         },
         {
+          path: 'staff/merchant-agent',
+          name: 'merchant-agent',
+          component: () => import('@/views/MerchantAgentConsole.vue'),
+          meta: { title: 'AI 门店经营分析' },
+        },
+        {
+          path: 'staff/merchant-copilot',
+          name: 'merchant-copilot',
+          component: () => import('@/views/MerchantCopilot.vue'),
+          meta: { title: 'AI 经营助手' },
+        },
+        {
           path: 'profile',
           name: 'profile',
           component: () => import('@/views/Profile.vue'),

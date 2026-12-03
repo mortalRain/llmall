@@ -1,0 +1,82 @@
+{
+  "status": "WAITING_FOR_EXPLICIT_LIVE_MODEL_APPROVAL",
+  "taskId": "fd4dc2f3-aac4-56fc-9b9e-42d3243cd559",
+  "runId": "779fd266-1b53-50f7-8c0c-f22f866cf6e5",
+  "originalQuestion": "复盘这三家合成门店过去七天经营，请找出重要的改进机会。",
+  "storeAliases": {
+    "S1": "97040101",
+    "S2": "97040102",
+    "S3": "97040103"
+  },
+  "syntheticData": {
+    "file": "evidence/canary/SYNTHETIC-STORES.json",
+    "sha256": "29b33a2edc7daf555cfecc8b81cdddadd1e5f587294115044d65d7e72c3b649b"
+  },
+  "expectedIntent": {
+    "window": "PREVIOUS_SEVEN_DAYS",
+    "focus": [
+      "OVERVIEW"
+    ],
+    "stores": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "clarification": null
+  },
+  "expectedAnalysisPlan": {
+    "focus": [
+      "OVERVIEW"
+    ],
+    "domains": [
+      "SHOP",
+      "TRADE",
+      "PROMOTION",
+      "CONTENT"
+    ],
+    "tool_calls": 3,
+    "summary": [
+      "流量、订单、优惠券与评价"
+    ]
+  },
+  "expectedPlanSha256": "4b69f9e7247e4228816e8c45673ce37f782f7fd979f4a4a6b177e5ea1c3d08a2",
+  "scopeValidAlternateIntent": {
+    "window": "PREVIOUS_SEVEN_DAYS",
+    "focus": [
+      "COUPONS"
+    ],
+    "stores": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "clarification": null
+  },
+  "providerEndpoint": "https://api.deepseek.com/chat/completions",
+  "providerMethod": "POST",
+  "model": {
+    "vendor": "DeepSeek",
+    "apiAlias": "deepseek-flash",
+    "documentedVersion": "DeepSeek-V4.1-Flash-1017",
+    "checkedDate": "2026-11-20",
+    "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "apiContractUrl": "https://api-docs.deepseek.com/api/create-chat-completion/"
+  },
+  "wireEncoding": "UTF-8 canonical JSON, no BOM, no trailing newline. SHA-256 covers all request body bytes.",
+  "requests": [
+    {
+      "stage": "plan",
+      "file": "evidence/canary/REQUEST-01-PLAN.json",
+      "sha256": "65785566f64518308ee6eea8ac661c6ef5d0c4dfd9d09bdda88debb5ca2c4436",
+      "utf8Bytes": 1148,
+      "messageUtf8Bytes": 1005
+    },
+    {
+      "stage": "findings",
+      "file": "evidence/canary/REQUEST-02-FINDINGS.json",
+      "sha256": "f4b034f91dce6dd45727541db6136a7608ab279c919a1f3e99c597890756b792",
+      "utf8Bytes": 8211,
+      "messageUtf8Bytes": 8068
+    }
+  ]
+}

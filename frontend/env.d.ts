@@ -7,6 +7,8 @@ interface ImportMetaEnv {
    * 若网关改为标准 Bearer，构建时设置 VITE_AUTH_SCHEME=bearer 即可。
    */
   readonly VITE_AUTH_SCHEME?: 'raw' | 'bearer'
+  readonly VITE_MERCHANT_MARKETING?: 'true' | 'false'
+  readonly VITE_NEXT56_ISOLATED_CAMPAIGN?: 'true' | 'false'
 }
 
 interface ImportMeta {

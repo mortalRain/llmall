@@ -6,11 +6,44 @@ import com.llmall.promotion.domain.po.VoucherPurchase;
 import org.junit.jupiter.api.Test;
 import java.util.*;
 import java.util.concurrent.*;
+import java.time.LocalDateTime;
+import com.llmall.common.exception.BizIllegalException;
+import com.llmall.common.exception.ConflictException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.mockito.AdditionalAnswers.delegatesTo;
 
 class VoucherPurchaseTransactionTest extends VoucherPurchaseFixture {
+    @Test void isolatedCampaignBoundsOrdinaryPaidClaims() {
+        LocalDateTime now = LocalDateTime.now();
+        campaign(now.minusMinutes(5), now.plusHours(2), 2);
+        long coupon = receive(REQUEST);
+        assertEquals(coupon, receive(REQUEST));
+        assertThrows(ConflictException.class, () -> receive("second-request-same-user"));
+        assertTrue(store.claim(2L, 9L, "second-user-reservation").isCreated());
+        assertThrows(ConflictException.class, () -> store.claim(3L, 9L, "third-user-reservation"));
+        assertEquals(2, purchases());
+        assertEquals(1, funds.debits);
+        assertEquals(0, java.time.Duration.between(now.plusHours(2),
+                mapper.selectById(mapper.find(1L, REQUEST).getId()).getExpireTime()).toMinutes());
+    }
+
+    @Test void isolatedCampaignRejectsEarlyAndExpiredClaimsBeforeDebit() {
+        LocalDateTime now = LocalDateTime.now();
+        campaign(now.plusHours(1), now.plusHours(2), 4);
+        assertThrows(BizIllegalException.class, () -> receive(REQUEST));
+        campaign(now.minusHours(2), now.minusHours(1), 4);
+        assertThrows(BizIllegalException.class, () -> receive(REQUEST));
+        assertEquals(0, purchases());
+        assertEquals(0, funds.debits);
+    }
+
+    private void campaign(LocalDateTime start, LocalDateTime end, int quantity) {
+        String rules = String.format("{\"next56Campaign\":{\"startsAt\":\"%s\",\"endsAt\":\"%s\",\"quantity\":%d}}",
+                start.withNano(0), end.withNano(0), quantity);
+        db.update("UPDATE voucher SET rules=? WHERE id=9", rules);
+    }
+
     @Test void sameRequestReturnsTheSameCouponWithoutAnotherDebit() {
         long first = receive(REQUEST);
         assertEquals(first, receive(REQUEST));

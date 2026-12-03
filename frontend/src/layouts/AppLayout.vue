@@ -5,6 +5,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   ArrowDown,
   ArrowRight,
+  ChatDotRound,
   Compass,
   Goods,
   Management,
@@ -58,6 +59,10 @@ const navItems = computed(() => {
     items.push({ to: '/staff/verify', label: '核销台', icon: Stamp })
   }
   if (managerShopIds.value.length) {
+    if (import.meta.env.VITE_MERCHANT_AGENT === 'true') {
+      items.push({ to: '/staff/merchant-agent', label: 'AI 经营分析', icon: Management })
+      items.push({ to: '/staff/merchant-copilot', label: 'AI 经营助手', icon: ChatDotRound })
+    }
     items.push({ to: '/staff/manage', label: '员工管理', icon: Management })
   }
   return items
@@ -242,6 +247,7 @@ async function handleCommand(command: string): Promise<void> {
 
 <style scoped>
 .app-shell {
+  --llmall-topbar-height: 68px;
   display: flex;
   min-height: 100vh;
 }
@@ -438,7 +444,7 @@ async function handleCommand(command: string): Promise<void> {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 68px;
+  height: var(--llmall-topbar-height);
   padding: 0 36px;
   background: rgba(245, 249, 255, 0.82);
   border-bottom: 1px solid rgba(226, 237, 255, 0.8);
@@ -595,6 +601,10 @@ async function handleCommand(command: string): Promise<void> {
 }
 
 @media (max-width: 860px) {
+  .app-shell {
+    --llmall-topbar-height: 62px;
+  }
+
   .sidebar {
     display: none;
   }
@@ -605,7 +615,6 @@ async function handleCommand(command: string): Promise<void> {
   }
 
   .topbar {
-    height: 62px;
     padding: 0 16px;
     background: rgba(255, 255, 255, 0.9);
   }
