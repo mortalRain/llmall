@@ -1,4 +1,4 @@
-# 同城生活电商平台 · llmall
+# 同城生活电商平台 · llmall + AI
 
 ![Java](https://img.shields.io/badge/Java-11-informational)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.7.18-6DB33F)
